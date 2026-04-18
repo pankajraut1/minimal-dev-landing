@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+
+  <title>Minimal Dev — Portfolio</title>
+  <meta name="description" content="Minimal, performance-first portfolio site showcasing work, skills, and contact." />
+
+  <link rel="canonical" href="https://example.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Minimal Dev — Portfolio" />
+  <meta property="og:description" content="Minimal, performance-first portfolio site showcasing work, skills, and contact." />
+  <meta property="og:url" content="https://example.com/" />
+  <meta property="og:image" content="https://example.com/og-image.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Cpath d='M20 44V20h6l6 10 6-10h6v24h-6V30l-6 10-6-10v14z' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <link rel="preload" href="./styles.css" as="style" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script>
+    // Non-obvious: apply theme BEFORE CSS paint to avoid a flash of incorrect theme.
+    (function () {
+      document.documentElement.classList.remove('no-js');
+
+      var storageKey = 'theme';
+      var saved = null;
+      try { saved = localStorage.getItem(storageKey); } catch (_) {}
+
+      var prefersDark = false;
+      try { prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (_) {}
+
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Minimal Dev",
+      "url": "https://example.com/",
+      "jobTitle": "Full-Stack Developer",
+      "sameAs": [
+        "https://github.com/pankajraut1",
+        "https://www.linkedin.com/in/pankaj-raut-/",
+        "https://www.behance.net/pankajraut"
+      ]
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">MD</span>
+        <span class="brand-text">Minimal Dev</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false" data-theme-toggle>
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" role="main">
+    <section id="top" class="section hero" aria-labelledby="hero-title" data-animate>
+      <div class="container hero-inner">
+        <p class="eyebrow">Full-Stack Developer</p>
+        <h1 id="hero-title" class="hero-title">
+          I build fast, accessible web experiences
+          <span class="hero-accent">with ruthless simplicity.</span>
+        </h1>
+        <p class="hero-subtitle">
+          I design and engineer production-ready interfaces and systems—focused on performance, clarity, and maintainability.
+        </p>
+
+        <div class="cta-row">
+          <a class="button primary" href="#contact">Let’s work together</a>
+          <a class="button ghost" href="#work">See featured work</a>
+        </div>
+
+        <dl class="hero-metrics" aria-label="Highlights">
+          <div>
+            <dt>Focus</dt>
+            <dd>Performance + UX</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>HTML / CSS / JS</dd>
+          </div>
+          <div>
+            <dt>Principle</dt>
+            <dd>Ship clean code</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title" data-animate>
+      <div class="container">
+        <header class="section-header">
+          <h2 id="work-title">Featured work</h2>
+          <p class="section-subtitle">A few recent builds that balance engineering discipline with thoughtful UI.</p>
+        </header>
+
+        <div class="grid cards" role="list">
+          <article class="card" role="listitem">
+            <h3 class="card-title">Landing page system</h3>
+            <p class="card-body">A reusable component library with strict accessibility and performance budgets.</p>
+            <ul class="tag-row" aria-label="Technologies">
+              <li>Design tokens</li>
+              <li>WCAG AA</li>
+              <li>Core Web Vitals</li>
+            </ul>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3 class="card-title">Dashboard UI</h3>
+            <p class="card-body">Data-dense layouts with responsive tables, keyboard support, and progressive enhancement.</p>
+            <ul class="tag-row" aria-label="Technologies">
+              <li>ARIA patterns</li>
+              <li>Responsive CSS</li>
+              <li>Zero dependencies</li>
+            </ul>
+          </article>
+
+          <article class="card" role="listitem">
+            <h3 class="card-title">Performance refactor</h3>
+            <p class="card-body">Reduced JS execution and layout shift; improved LCP/INP with careful rendering strategy.</p>
+            <ul class="tag-row" aria-label="Technologies">
+              <li>INP</li>
+              <li>LCP</li>
+              <li>CLS</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title" data-animate>
+      <div class="container">
+        <header class="section-header">
+          <h2 id="skills-title">Skills</h2>
+          <p class="section-subtitle">Pragmatic engineering, strong fundamentals, and systems thinking.</p>
+        </header>
+
+        <div class="grid skills">
+          <div class="skill">
+            <h3>Frontend</h3>
+            <p>Semantic HTML, scalable CSS architecture, modern JS, and accessible interaction patterns.</p>
+          </div>
+          <div class="skill">
+            <h3>Performance</h3>
+            <p>Web vitals budgeting, minimal runtime work, careful loading strategy, and measurable outcomes.</p>
+          </div>
+          <div class="skill">
+            <h3>Quality</h3>
+            <p>Maintainable code structure, clear naming, modular scripts, and progressive enhancement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section cta" aria-labelledby="contact-title" data-animate>
+      <div class="container cta-inner">
+        <header class="section-header">
+          <h2 id="contact-title">Let’s build something clean</h2>
+          <p class="section-subtitle">If you value craft, performance, and clarity, I’d love to collaborate.</p>
+        </header>
+
+        <div class="cta-actions">
+          <a class="button primary" href="mailto:r19pankaj@gmail.com">Email me</a>
+          <a class="button ghost" href="https://github.com/pankajraut1" rel="me noopener" target="_blank">GitHub</a>
+          <a class="button ghost" href="https://www.linkedin.com/in/pankaj-raut-/" rel="me noopener" target="_blank">LinkedIn</a>
+          <a class="button ghost" href="https://www.behance.net/pankajraut" rel="me noopener" target="_blank">Behance</a>
+        </div>
+
+        
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <small>© <span id="year"></span> Minimal Dev. Built with semantic HTML, modern CSS, and a tiny bit of JS.</small>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
